@@ -9,6 +9,7 @@ use App\Filament\Widgets\LatestAppointments;
 use App\Mail\AppointmentRequested;
 use App\Models\Appointment;
 use App\Models\User;
+use App\Support\SiteContent;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Mail;
 use Livewire\Livewire;
@@ -77,7 +78,7 @@ class AppointmentTest extends TestCase
 
         $this->assertNotEmpty($links[1]);
         foreach ($links[1] as $topic) {
-            $this->assertContains(html_entity_decode($topic), config('site.topics'));
+            $this->assertContains(html_entity_decode($topic), app(SiteContent::class)->topics());
         }
     }
 

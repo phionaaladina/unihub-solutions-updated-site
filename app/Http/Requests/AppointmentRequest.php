@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests;
 
+use App\Support\SiteContent;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
@@ -17,7 +18,7 @@ class AppointmentRequest extends FormRequest
             'email' => ['required', 'email', 'max:190'],
             'phone' => ['nullable', 'string', 'max:40', 'regex:/^[0-9+()\-.\s]{7,}$/'],
             'preferred_at' => ['required', 'date', 'after:now', 'before:+1 year'],
-            'service' => ['nullable', Rule::in(config('site.topics'))],
+            'service' => ['nullable', Rule::in(app(SiteContent::class)->topics())],
             'message' => ['nullable', 'string', 'max:3000'],
         ];
     }

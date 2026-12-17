@@ -7,24 +7,6 @@
 
 return [
 
-    // Where website requests are emailed
-    'inbox' => env('SITE_INBOX', 'info@unihubug.com'),
-
-    // Choices in the booking form. The page's data-topic links must use these exact names.
-    'topics' => [
-        'Not sure yet',
-        'Software Development',
-        'IT Consultancy',
-        'Hardware & Equipment',
-        'Installation & Maintenance',
-        'Training & Support',
-        'Networks & Wi-Fi',
-        'Cybersecurity',
-        'Cloud & Backup',
-        'ICT products / quote',
-        'My Digital Diary',
-    ],
-
     'services' => [
         [
             'id' => 'software-development',

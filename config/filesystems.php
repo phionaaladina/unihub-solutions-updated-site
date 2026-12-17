@@ -47,6 +47,16 @@ return [
             'report' => false,
         ],
 
+        // Website photos, uploaded from the dashboard. Kept in public/ so hosting needs no symlink.
+        'images' => [
+            'driver' => 'local',
+            'root' => public_path('images'),
+            'url' => '/images',
+            'visibility' => 'public',
+            'throw' => true,
+            'report' => false,
+        ],
+
         's3' => [
             'driver' => 's3',
             'key' => env('AWS_ACCESS_KEY_ID'),
