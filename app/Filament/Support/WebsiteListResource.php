@@ -2,6 +2,8 @@
 
 namespace App\Filament\Support;
 
+use App\Enums\ActivityType;
+use App\Support\ActivityLog;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\EditAction;
 use Filament\Forms\Components\Toggle;
@@ -30,6 +32,7 @@ abstract class WebsiteListResource extends Resource
             ])
             ->defaultSort('position')
             ->reorderable('position')
+            ->afterReordering(fn () => ActivityLog::record(ActivityType::Changed, static::getNavigationLabel(), 'Changed the order on the website'))
             ->paginated(false)
             ->recordActions([
                 EditAction::make(),

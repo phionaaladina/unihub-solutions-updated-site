@@ -2,6 +2,7 @@
 
 namespace App\Support;
 
+use App\Enums\ActivityType;
 use App\Models\Setting;
 use Illuminate\Contracts\Encryption\DecryptException;
 use Illuminate\Database\QueryException;
@@ -24,6 +25,21 @@ class SiteSettings
         'x' => null,
         'tiktok' => null,
         'youtube' => null,
+    ];
+
+    /** Names used in the activity log */
+    private const LABELS = [
+        'inbox' => 'Send booking requests to',
+        'bookings_open' => 'Accept bookings on the website',
+        'bookings_closed_message' => 'Message when bookings are off',
+        'mail_from_name' => 'Sender name',
+        'mail_host' => 'Mail server',
+        'mail_port' => 'Connection',
+        'mail_username' => 'Mailbox the website sends from',
+        'mail_password' => 'Mailbox password',
+        'linkedin' => 'LinkedIn',
+        'tiktok' => 'TikTok',
+        'youtube' => 'YouTube',
     ];
 
     /** @var array<string, mixed>|null */
@@ -54,7 +70,8 @@ class SiteSettings
     /** @param array<string, mixed> $values */
     public function save(array $values): void
     {
-        $content = array_intersect_key([...$this->all(), ...$values], self::DEFAULTS);
+        $before = $this->all();
+        $content = array_intersect_key([...$before, ...$values], self::DEFAULTS);
 
         // Replace the row rather than update it, so an unreadable old value cannot get in the way
         Setting::query()->getConnection()->transaction(function () use ($content): void {
@@ -63,6 +80,10 @@ class SiteSettings
         });
 
         $this->loaded = $content;
+
+        if ($changes = ActivityLog::diff($before, $content, self::LABELS, ['mail_password'])) {
+            ActivityLog::record(ActivityType::Changed, 'Settings', collect($changes)->pluck('field')->join(', '), $changes);
+        }
     }
 
     /** @return array<string, string> Label => link, only for the ones filled in */

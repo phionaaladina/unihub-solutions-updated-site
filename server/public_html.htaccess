@@ -1,0 +1,16 @@
+# BEGIN UniHub website
+# Goes at the TOP of ~/public_html/.htaccess. Sends unihubug.com to the new site (~/public_html/_site,
+# a link to ~/unihub/public). Subdomains and other domains stored in public_html are not affected.
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Folders that stay reachable as unihubug.com/NAME. Remove a name to stop showing it.
+    RewriteCond %{HTTP_HOST} ^(www\.)?unihubug\.com(:\d+)?$ [NC]
+    RewriteCond %{REQUEST_URI} ^/(_site|\.well-known|cgi-bin|aladina|wakskenneth|media|static)(/|$)
+    RewriteRule ^ - [L]
+
+    # The slash is dropped because an old folder such as public_html/admin makes the server add one
+    RewriteCond %{HTTP_HOST} ^(www\.)?unihubug\.com(:\d+)?$ [NC]
+    RewriteRule ^(.*?)/?$ _site/$1 [L]
+</IfModule>
+# END UniHub website

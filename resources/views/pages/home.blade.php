@@ -173,17 +173,19 @@
 
 {{-- ============ CONTACT ============ --}}
 <section id="contact" data-section class="relative overflow-hidden bg-ink text-white">
-    <div class="grid-texture pointer-events-none absolute inset-0" aria-hidden="true"></div>
-    <div class="drift pointer-events-none absolute -right-32 -top-32 size-96 rounded-full bg-secondary/20 blur-3xl" aria-hidden="true"></div>
+    {{-- Photo behind the section, tinted so the text stays readable and it does not run into the footer --}}
+    <img src="{{ asset('images/web/hero.jpg') }}" alt="" width="1200" height="500" loading="lazy" class="pointer-events-none absolute inset-0 size-full object-cover object-[35%_50%]">
+    <div class="pointer-events-none absolute inset-0 bg-linear-to-r from-ink/85 via-primary/70 to-primary/40" aria-hidden="true"></div>
 
     <div class="container-x section relative grid gap-14 lg:grid-cols-12">
         <div class="lg:col-span-6" data-animate="left">
             <p class="eyebrow eyebrow-light">{{ $site->get('contact.label') }}</p>
             <h2 class="mt-5 text-[clamp(1.9rem,2.9vw,2.6rem)] font-semibold leading-[1.1] {{ mb_strlen($site->get('contact.heading').$site->get('contact.highlight')) <= 32 ? 'lg:whitespace-nowrap' : '' }}">{{ $site->get('contact.heading') }} <span class="text-secondary">{{ $site->get('contact.highlight') }}</span></h2>
 
-            <dl class="mt-12 grid gap-8 sm:grid-cols-2">
-                <div>
-                    <dt class="text-sm text-white/50">Call</dt>
+            <dl class="mt-10 grid gap-4 xl:mt-12 xl:gap-5 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
+                <div class="contact-tile">
+                    <span class="contact-icon" aria-hidden="true"><svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6.6 3.5 9 3l1.8 4.3-2 1.5a12.5 12.5 0 0 0 6.4 6.4l1.5-2L21 15l-.5 2.4a3 3 0 0 1-3.2 2.4A15.5 15.5 0 0 1 4.2 6.7 3 3 0 0 1 6.6 3.5Z"/></svg></span>
+                    <dt class="text-sm text-white/75">Call</dt>
                     <dd class="mt-1.5 font-medium">
                         <a href="tel:{{ $site->dial('contact.phone') }}" class="block hover:text-secondary-light">{{ $site->get('contact.phone') }}</a>
                         @if ($site->get('contact.phone_2'))
@@ -191,25 +193,35 @@
                         @endif
                     </dd>
                 </div>
-                <div>
-                    <dt class="text-sm text-white/50">Email</dt>
+                <div class="contact-tile">
+                    <span class="contact-icon" aria-hidden="true"><svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7.5 8 5.5 8-5.5"/></svg></span>
+                    <dt class="text-sm text-white/75">Email</dt>
                     <dd class="mt-1.5 font-medium"><a href="mailto:{{ $site->get('contact.email') }}" class="hover:text-secondary-light">{{ $site->get('contact.email') }}</a></dd>
                 </div>
-                <div>
-                    <dt class="text-sm text-white/50">Visit</dt>
+                <div class="contact-tile">
+                    <span class="contact-icon" aria-hidden="true"><svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.1 7-11.5a7 7 0 1 0-14 0C5 14.9 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span>
+                    <dt class="text-sm text-white/75">Visit</dt>
                     <dd class="mt-1.5 font-medium">
                         <a href="https://www.google.com/maps/search/?api=1&query={{ urlencode($site->get('contact.address_1').' '.$site->get('contact.address_2')) }}" target="_blank" rel="noopener noreferrer" class="hover:text-secondary-light">{{ $site->get('contact.address_1') }}<br>{{ $site->get('contact.address_2') }}<span class="sr-only"> (opens Google Maps in a new tab)</span></a>
                     </dd>
                 </div>
-                <div>
-                    <dt class="text-sm text-white/50">Hours</dt>
-                    <dd class="mt-1.5 grid grid-cols-[auto_1fr] gap-x-4 font-medium">
+                <div class="contact-tile">
+                    <span class="contact-icon" aria-hidden="true"><svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg></span>
+                    <dt class="text-sm text-white/75">Hours</dt>
+                    <dd class="mt-1.5 grid grid-cols-[auto_1fr] gap-x-3 font-medium">
                         @foreach ($site->get('contact.opening_hours') as $open)
                             <span>{{ $open['days'] }}</span><span class="whitespace-nowrap">{{ $open['hours'] }}</span>
                         @endforeach
                     </dd>
                 </div>
             </dl>
+
+            @if ($settings->socialLinks())
+                <div class="mt-8 flex flex-wrap items-center gap-x-5 xl:mt-10 gap-y-3">
+                    <p class="font-medium">Follow us</p>
+                    <x-social-links />
+                </div>
+            @endif
         </div>
 
         <div class="lg:col-span-6 lg:col-start-7" data-animate="right" data-animate-delay="1">

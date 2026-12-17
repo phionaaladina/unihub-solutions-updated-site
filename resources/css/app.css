@@ -135,6 +135,14 @@
     }
 
     /* Form fields */
+    /* Contact details, see-through so the photo shows behind them */
+    .contact-tile {
+        @apply max-sm:grid max-sm:grid-cols-[auto_1fr] max-sm:gap-x-4 lg:max-xl:grid lg:max-xl:grid-cols-[auto_1fr] lg:max-xl:gap-x-4 rounded-2xl border border-white/15 bg-white/10 p-5 xl:p-6 transition duration-300 hover:border-secondary/60 hover:bg-white/15;
+    }
+
+    .contact-icon {
+        @apply mb-4 flex max-sm:row-span-2 max-sm:mb-0 lg:max-xl:row-span-2 lg:max-xl:mb-0 size-12 items-center justify-center rounded-full bg-white text-primary;
+    }
     .field {
         @apply w-full rounded-xl border border-line bg-white px-4 py-3.5 text-text transition placeholder:text-text-muted/60 focus:border-primary focus:outline-none focus:ring-4 focus:ring-primary/10;
     }
