@@ -8,7 +8,7 @@
 @include('partials.page-header', [
     'eyebrow' => 'Services',
     'title' => 'Everything tech.<br><span class="text-primary">Sorted.</span>',
-    'lead' => 'Advice, software, equipment and support — under one roof.',
+    'lead' => 'Advice, software, equipment and support, under one roof.',
 ])
 
 {{-- Quick index --}}

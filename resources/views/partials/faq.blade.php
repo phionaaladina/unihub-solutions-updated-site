@@ -1,4 +1,4 @@
-{{-- Frequently asked questions — answers use only facts already published on the site --}}
+{{-- Frequently asked questions, answers use only facts already published on the site --}}
 <section class="section border-t border-line bg-white">
     <div class="container-x grid gap-12 lg:grid-cols-12">
         <div class="lg:col-span-4" data-animate>
@@ -8,11 +8,11 @@
 
         <div class="divide-y divide-line border-y border-line lg:col-span-7 lg:col-start-6" data-animate data-animate-delay="1">
             @foreach ([
-                ['Not sure what I need. Can you help?', 'Yes — book a consultation. We’ll listen, then recommend what fits.'],
+                ['Not sure what I need. Can you help?', 'Yes, book a consultation. We’ll listen, then recommend what fits.'],
                 ['Is your equipment genuine?', 'Yes. Genuine hardware and licences, installed and configured by us.'],
                 ['Do you support after delivery?', 'Always. Maintenance, troubleshooting and training are part of the job.'],
-                ['Do you work with schools?', 'Yes — schools, institutions, businesses, organisations and individuals.'],
-                ['How do I get a quote?', 'Use the form, email info@unihubug.org or call +256 784 675 790.'],
+                ['Do you work with schools?', 'Yes, schools, institutions, businesses, organisations and individuals.'],
+                ['How do I get a quote?', 'Use the form, email info@unihubug.com or call +256 784 675 790.'],
                 ['Where are you?', 'Plot 90 Kanjokya House, Kanjokya Street, Kampala. Mon–Fri, 8am–6pm.'],
             ] as [$q, $a])
                 <details class="group py-5 [&_summary::-webkit-details-marker]:hidden">

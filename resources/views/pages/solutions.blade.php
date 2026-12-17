@@ -8,7 +8,7 @@
 @include('partials.page-header', [
     'eyebrow' => 'Solutions',
     'title' => 'Smart tools for<br><span class="text-primary">everyday life.</span>',
-    'lead' => 'Our own products — built to make life and work simpler.',
+    'lead' => 'Our own products, built to make life and work simpler.',
 ])
 
 {{-- Featured: My Digital Diary --}}
@@ -18,7 +18,7 @@
             <div class="lg:col-span-5" data-animate>
                 <p class="eyebrow">My Digital Diary</p>
                 <h2 class="h2 mt-5">Less chaos.<br><span class="text-secondary-dark">More clarity.</span></h2>
-                <p class="mt-6 text-lg text-text-muted">Money, health, goals and reminders — all in one app.</p>
+                <p class="mt-6 text-lg text-text-muted">Money, health, goals and reminders, all in one app.</p>
 
                 <a href="https://www.my-digital-diary.com" target="_blank" rel="noopener noreferrer" class="btn btn-primary mt-9">
                     Try My Digital Diary

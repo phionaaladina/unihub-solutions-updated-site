@@ -1,16 +1,65 @@
 /* ===== Motion: subtle and optional ===== */
 
-/* Reveal on scroll (JS adds .is-visible). Content stays visible without JS. */
+/*
+ * Reveal on scroll, in both directions. JS adds .is-visible on entry and removes it once the
+ * element has fully left the screen; .from-above makes it drop in when scrolling back up.
+ * Content stays visible without JS. Variants: data-animate="left | right | zoom".
+ */
 .js [data-animate] {
     opacity: 0;
-    transform: translateY(16px);
-    transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    transform: translateY(44px);
+}
+
+.js [data-animate].from-above {
+    transform: translateY(-44px);
+}
+
+.js [data-animate="zoom"] {
+    transform: translateY(32px) scale(0.93);
+}
+
+.js [data-animate="zoom"].from-above {
+    transform: translateY(-32px) scale(0.93);
+}
+
+@media (min-width: 1024px) {
+    .js [data-animate="left"],
+    .js [data-animate="left"].from-above {
+        transform: translateX(-64px);
+    }
+
+    .js [data-animate="right"],
+    .js [data-animate="right"].from-above {
+        transform: translateX(64px);
+    }
 }
 
 .js [data-animate].is-visible {
     opacity: 1;
     transform: none;
+    transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
 }
+
+/* Icons and chat bubbles pop in with their parent */
+@keyframes pop {
+    from { opacity: 0; scale: 0.6; }
+    60%  { opacity: 1; scale: 1.06; }
+    to   { opacity: 1; scale: 1; }
+}
+
+.js [data-animate] .pop { opacity: 0; }
+.js [data-animate].is-visible .pop { animation: pop 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both; }
+.js [data-animate].is-visible .pop-late { animation-delay: 0.5s; }
+
+/* Slow drift for the glow behind the contact form */
+@keyframes drift {
+    to { transform: translate(-70px, 60px) scale(1.15); }
+}
+
+.drift { animation: drift 9s ease-in-out infinite alternate; }
+
+/* Sideways reveals must never create a horizontal scrollbar */
+body { overflow-x: clip; }
 
 [data-animate-delay="1"] { transition-delay: 0.08s; }
 [data-animate-delay="2"] { transition-delay: 0.16s; }
@@ -67,21 +116,6 @@ html {
     opacity: 1;
 }
 
-/* Hand-drawn underline that draws itself under the hero headline */
-.draw-line path {
-    stroke-dasharray: 320;
-    stroke-dashoffset: 320;
-    animation: draw-line 1s cubic-bezier(0.65, 0, 0.35, 1) 0.6s forwards;
-}
-
-@keyframes draw-line {
-    to { stroke-dashoffset: 0; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .draw-line path { animation: none; stroke-dashoffset: 0; }
-}
-
 /* Navbar gains a shadow once the page scrolls */
 #site-nav.is-scrolled {
     box-shadow: 0 1px 0 rgba(14, 21, 56, 0.06), 0 8px 24px -12px rgba(14, 21, 56, 0.12);
@@ -122,4 +156,19 @@ html {
         transform: none;
         transition: none;
     }
+    .js [data-animate] .pop,
+    .js [data-animate].is-visible .pop { opacity: 1; animation: none; }
+    .drift { animation: none; }
+}
+
+/* Product cards: white on the warm background, lifting on hover */
+.product-card {
+    box-shadow: 0 1px 2px rgba(14, 21, 56, 0.05), 0 18px 36px -24px rgba(14, 21, 56, 0.28);
+    transition: translate 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease, border-color 0.3s ease;
+}
+
+.product-card:hover {
+    translate: 0 -6px;
+    border-color: color-mix(in srgb, var(--color-secondary) 55%, transparent);
+    box-shadow: 0 30px 50px -28px rgba(14, 21, 56, 0.42);
 }

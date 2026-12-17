@@ -1,9 +1,9 @@
-{{-- "How we work" — four steps, shared by Home, About and Services --}}
+{{-- "How we work", four steps, shared by Home, About and Services --}}
 <section class="section border-y border-line bg-paper">
     <div class="container-x">
-        <div class="mx-auto max-w-2xl text-center" data-animate>
+        <div class="mx-auto max-w-4xl text-center" data-animate>
             <p class="eyebrow">How we work</p>
-            <h2 class="h2 mt-5">Four steps.<br class="hidden sm:block"> Zero guesswork.</h2>
+            <h2 class="h2 mt-5">Four steps. Zero guesswork.</h2>
         </div>
 
         <ol class="mt-16 grid gap-px overflow-hidden rounded-3xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">

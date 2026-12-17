@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'About Us')
-@section('description', 'UniHub Solutions Uganda — a Kampala technology partner making technology simple, reliable and within reach.')
+@section('description', 'UniHub Solutions Uganda, a Kampala technology partner making technology simple, reliable and within reach.')
 
 @section('content')
 
@@ -24,7 +24,7 @@
         <div class="lg:col-span-6 lg:col-start-7" data-animate data-animate-delay="1">
             <p class="eyebrow">Who we are</p>
             <h2 class="h2 mt-5">We listen first.<br><span class="text-primary">Then we build.</span></h2>
-            <p class="mt-7 text-lg leading-relaxed text-text-muted">A Kampala team covering the full journey — advice, software, equipment, installation and training. Clear communication, careful delivery, and support long after go-live.</p>
+            <p class="mt-7 text-lg leading-relaxed text-text-muted">A Kampala team covering the full journey, advice, software, equipment, installation and training. Clear communication, careful delivery, and support long after go-live.</p>
 
             <dl class="mt-10 grid grid-cols-2 gap-8 border-t border-line pt-8">
                 <div>

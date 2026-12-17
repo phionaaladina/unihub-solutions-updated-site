@@ -7,11 +7,29 @@
 
 return [
 
+    // Where website requests are emailed
+    'inbox' => env('SITE_INBOX', 'info@unihubug.com'),
+
+    // Choices in the booking form. The page's data-topic links must use these exact names.
+    'topics' => [
+        'Not sure yet',
+        'Software Development',
+        'IT Consultancy',
+        'Hardware & Equipment',
+        'Installation & Maintenance',
+        'Training & Support',
+        'Networks & Wi-Fi',
+        'Cybersecurity',
+        'Cloud & Backup',
+        'ICT products / quote',
+        'My Digital Diary',
+    ],
+
     'services' => [
         [
             'id' => 'software-development',
             'title' => 'Software Development',
-            'summary' => 'Websites, apps and systems — built around how you work.',
+            'summary' => 'Websites, apps and systems, built around how you work.',
             'items' => ['Business websites', 'Web & mobile apps', 'Inventory & sales systems', 'Upgrades & integrations'],
         ],
         [
@@ -23,7 +41,7 @@ return [
         [
             'id' => 'hardware-equipment',
             'title' => 'Hardware & Equipment',
-            'summary' => 'Genuine gear and licences — sourced, set up, supported.',
+            'summary' => 'Genuine gear and licences, sourced, set up, supported.',
             'items' => ['Computers & laptops', 'Networking', 'Printers & accessories', 'Power backup & licences'],
         ],
         [

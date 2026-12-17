@@ -42,6 +42,8 @@
 
     @include('components.footer')
 
+    @include('components.whatsapp')
+
 </body>
 
 </html>

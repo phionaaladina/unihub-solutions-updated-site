@@ -32,7 +32,7 @@
                     <span class="topbar-pill topbar-pill--accent"><svg class="topbar-icon" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">@foreach($marqueeIcons['pin'] as $d)<path stroke-linecap="round" stroke-linejoin="round" d="{{ $d }}"/>@endforeach</svg>Plot 90 Kanjokya House, Kanjokya Street</span>
                     <span class="topbar-pill"><svg class="topbar-icon" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">@foreach($marqueeIcons['phone'] as $d)<path stroke-linecap="round" stroke-linejoin="round" d="{{ $d }}"/>@endforeach</svg>+256 784 675 790</span>
                     <span class="topbar-pill"><svg class="topbar-icon" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">@foreach($marqueeIcons['phone'] as $d)<path stroke-linecap="round" stroke-linejoin="round" d="{{ $d }}"/>@endforeach</svg>+256 704 145 972</span>
-                    <span class="topbar-pill"><svg class="topbar-icon" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">@foreach($marqueeIcons['mail'] as $d)<path stroke-linecap="round" stroke-linejoin="round" d="{{ $d }}"/>@endforeach</svg>info@unihubug.org</span>
+                    <span class="topbar-pill"><svg class="topbar-icon" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">@foreach($marqueeIcons['mail'] as $d)<path stroke-linecap="round" stroke-linejoin="round" d="{{ $d }}"/>@endforeach</svg>info@unihubug.com</span>
                 </span>
 
                 <span class="topbar-dot"></span>

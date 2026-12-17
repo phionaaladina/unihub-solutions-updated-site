@@ -1,14 +1,14 @@
 @extends('layouts.app')
 
 @section('title', 'Our Work')
-@section('description', 'The kind of work UniHub Solutions Uganda delivers — software, IT infrastructure, equipment rollouts and staff training.')
+@section('description', 'The kind of work UniHub Solutions Uganda delivers, software, IT infrastructure, equipment rollouts and staff training.')
 
 @section('content')
 
 @include('partials.page-header', [
     'eyebrow' => 'Our work',
     'title' => 'Work we <span class="text-primary">love doing.</span>',
-    'lead' => 'Software, infrastructure and training — done properly.',
+    'lead' => 'Software, infrastructure and training, done properly.',
     'crumb' => 'Our work',
 ])
 
@@ -16,10 +16,10 @@
     <div class="container-x">
         <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             @foreach ([
-                ['Software', 'Business Management Systems', 'Inventory, sales and operations — built around you.'],
+                ['Software', 'Business Management Systems', 'Inventory, sales and operations, built around you.'],
                 ['Web & Mobile', 'Websites & Mobile Apps', 'Designed for real usability, not just looks.'],
                 ['Consultancy', 'IT Infrastructure Planning', 'Modernise without overspending.'],
-                ['Installation', 'Network & Systems Setup', 'Offices, servers and software — end to end.'],
+                ['Installation', 'Network & Systems Setup', 'Offices, servers and software, end to end.'],
                 ['Supply', 'Institutional ICT Rollouts', 'Bulk computers for schools and organisations.'],
                 ['Training', 'Staff ICT Training', 'Teams that are confident from day one.'],
             ] as $i => [$tag, $title, $text])

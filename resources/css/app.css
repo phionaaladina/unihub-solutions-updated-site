@@ -80,13 +80,9 @@
         @apply py-20 sm:py-28;
     }
 
-    /* Small label above headings: short orange rule + navy caps */
+    /* Small label above headings: navy caps */
     .eyebrow {
-        @apply inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.18em] text-primary;
-    }
-    .eyebrow::before {
-        content: '';
-        @apply h-px w-8 bg-secondary;
+        @apply block text-xs font-semibold uppercase tracking-[0.18em] text-primary;
     }
     .eyebrow-light {
         @apply text-white/80;
